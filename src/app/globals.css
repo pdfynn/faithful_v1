@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  --color-cream: oklch(96% 0.014 85);
+  --color-panel: oklch(97% 0.012 85);
+  --color-surface: oklch(99% 0.006 85);
+  --color-border: oklch(90% 0.02 80);
+  --color-border-strong: oklch(88% 0.02 80);
+
+  --color-ink: oklch(28% 0.02 60);
+  --color-ink-strong: oklch(24% 0.02 60);
+  --color-ink-soft: oklch(40% 0.02 65);
+  --color-muted: oklch(52% 0.02 70);
+  --color-muted-soft: oklch(58% 0.02 70);
+
+  --color-sage: oklch(58% 0.06 150);
+  --color-sage-text: oklch(38% 0.06 150);
+  --color-sage-deep: oklch(30% 0.05 150);
+  --color-sage-soft: oklch(93% 0.025 150);
+  --color-sage-softer: oklch(96% 0.02 150);
+
+  --color-amber: oklch(58% 0.08 75);
+  --color-amber-soft: oklch(93% 0.03 75);
+
+  --color-danger: oklch(45% 0.1 30);
+  --color-danger-soft: oklch(96% 0.025 40);
+  --color-danger-border: oklch(85% 0.05 40);
+  --color-danger-text: oklch(38% 0.06 40);
+
+  --color-blue-avatar: oklch(90% 0.03 230);
+}
+
+@theme inline {
+  --color-cream: var(--color-cream);
+  --color-panel: var(--color-panel);
+  --color-surface: var(--color-surface);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+
+  --color-ink: var(--color-ink);
+  --color-ink-strong: var(--color-ink-strong);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-muted: var(--color-muted);
+  --color-muted-soft: var(--color-muted-soft);
+
+  --color-sage: var(--color-sage);
+  --color-sage-text: var(--color-sage-text);
+  --color-sage-deep: var(--color-sage-deep);
+  --color-sage-soft: var(--color-sage-soft);
+  --color-sage-softer: var(--color-sage-softer);
+
+  --color-amber: var(--color-amber);
+  --color-amber-soft: var(--color-amber-soft);
+
+  --color-danger: var(--color-danger);
+  --color-danger-soft: var(--color-danger-soft);
+  --color-danger-border: var(--color-danger-border);
+  --color-danger-text: var(--color-danger-text);
+
+  --color-blue-avatar: var(--color-blue-avatar);
+
+  --font-serif: var(--font-lora);
+  --font-sans: var(--font-work-sans);
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-sage-soft);
+}

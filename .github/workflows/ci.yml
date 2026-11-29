@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  unit-tests:
+    name: Unit tests (Vitest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  db-tests:
+    name: RLS tests (pgTAP)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # GitHub's ubuntu runners ship with Docker already running, so this
+      # is the same command as local dev -- it pulls/starts the same
+      # Postgres + Auth + PostgREST stack defined in supabase/config.toml.
+      - name: Start local Supabase stack
+        run: npx supabase start
+      - name: Run pgTAP tests
+        run: npx supabase test db
