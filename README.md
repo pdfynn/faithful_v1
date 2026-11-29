@@ -1,4 +1,4 @@
-<h1 align="center">🕊️ Faithful</h1>
+<h1 align="center">Faithful</h1>
 
 <p align="center">
   <b>A prayer journal with AI reflections.</b><br/>
